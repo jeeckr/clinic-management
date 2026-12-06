@@ -1,0 +1,218 @@
+/* App-level styles on top of the theme CSS linked from index.html (theme.min.css + custom.min.css). */
+:root {
+  --bs-font-sans-serif: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ---------- preloader ---------- */
+.app-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: #fafafa;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.app-preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- sidebar ---------- */
+.sidebar .sidebar-logo-img {
+  height: 52px;
+  width: auto;
+  max-width: 100%;
+}
+.sidebar .sidebar-header .wrapper-menu .main-circle {
+  color: #fff;
+  cursor: pointer;
+}
+.sidebar .nav-link i {
+  font-size: 1.25rem;
+}
+.sidebar .logo-mini-img {
+  display: none;
+  height: 40px;
+  width: 40px;
+}
+@media (min-width: 1200px) {
+  .sidebar-mini:not(:hover) .sidebar-logo-img {
+    display: none;
+  }
+  .sidebar-mini:not(:hover) .logo-mini-img {
+    display: block;
+  }
+  .sidebar.sidebar-mini + .main-content.content-page,
+  .sidebar.sidebar-mini.sidebar-hover:hover + .main-content.content-page {
+    margin-left: 4.8rem;
+  }
+}
+
+/* off-canvas sidebar below the xl breakpoint */
+@media (max-width: 1199.98px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 280px !important;
+    max-width: 85vw;
+    z-index: 1100;
+    transform: translateX(-105%);
+    transition: transform 0.3s ease;
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.25);
+  }
+  .sidebar .item-name,
+  .sidebar .default-icon,
+  .sidebar .logo-main {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  .sidebar .mini-icon {
+    display: none !important;
+  }
+  .sidebar .nav-item.static-item .default-icon {
+    display: inline !important;
+  }
+  .sidebar .sidebar-logo-img {
+    display: block !important;
+  }
+  .sidebar .logo-mini-img {
+    display: none !important;
+  }
+  .main-content,
+  .sidebar + .main-content,
+  .sidebar.sidebar-mini + .main-content {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+  .iq-navbar {
+    left: 0 !important;
+    right: 0 !important;
+    margin: 10px 12px !important;
+    width: auto !important;
+  }
+  .sidebar-close {
+    position: absolute;
+    right: 12px;
+    top: 16px;
+  }
+}
+
+/* ---------- navbar ---------- */
+.avatar-initials {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bs-primary);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.iq-navbar .nav-link.btn-link {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.iq-navbar .dropdown-menu.show {
+  display: block;
+  min-width: 14rem;
+}
+
+/* ---------- login ---------- */
+.sign-in-from.login-card {
+  height: auto !important;
+  min-height: 40rem;
+  padding: 28px 40px;
+}
+@media (max-width: 767.98px) {
+  .sign-in-from.login-card {
+    position: relative;
+    top: 0;
+    padding: 24px 20px;
+    border-radius: 24px;
+    margin-top: 12px;
+  }
+  .sign-in-detail {
+    padding: 30px 16px !important;
+  }
+}
+.login-card .demo-accounts {
+  border-top: 1px dashed #d7dbda;
+  padding-top: 16px;
+}
+
+/* ---------- misc components ---------- */
+.stat-card .counter {
+  font-weight: 600;
+}
+.stat-card .stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+.data-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.data-table .sort-icon {
+  font-size: 1rem;
+}
+.data-table .page-link {
+  cursor: pointer;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.app-toasts .toast {
+  min-width: 280px;
+}
+
+/* ---------- print ---------- */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff;
+    color: #000;
+    padding: 0;
+  }
+  .no-print,
+  .sidebar,
+  .iq-navbar,
+  .footer {
+    display: none !important;
+  }
+  .main-content {
+    margin: 0 !important;
+  }
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+}

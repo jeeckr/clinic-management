@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 64" role="img" aria-label="Klinik Sehat Bersama">
+  <rect x="2" y="6" width="52" height="52" rx="14" fill="#0E7C7B"/>
+  <path d="M22 16h12v10h10v12H34v10H22V38H12V26h10z" fill="#ffffff"/>
+  <text x="66" y="30" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="20" fill="#0E7C7B">Klinik Sehat</text>
+  <text x="66" y="51" font-family="Poppins,Arial,sans-serif" font-weight="500" font-size="17" fill="#3B4A57">Bersama</text>
+</svg>
